@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fp-browser-manager"
+version = "0.1.0"
+description = "Universal fingerprint browser manager — supports fp-manager, AdsPower, BitBrowser via pluggable drivers."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+keywords = ["fingerprint", "browser", "automation", "fp-manager", "adspower", "bitbrowser", "selenium", "playwright"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ads = ["requests"]
+bit = ["requests"]
+fp = ["requests", "psutil"]
+all = ["requests", "psutil"]
+
+[project.urls]
+Homepage = "https://github.com/yourname/fp-browser-manager"
+Repository = "https://github.com/yourname/fp-browser-manager"
+Issues = "https://github.com/yourname/fp-browser-manager/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fp_manager*"]
+exclude = ["fp_manager.example*", "fp_manager.test", "fp_manager.test*"]
+
+[tool.setuptools.package-data]
+fp_manager = ["py.typed"]
